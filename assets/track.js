@@ -122,7 +122,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Cookie choice');
     bar.innerHTML =
-      '<p>We use a Meta cookie to see which of our adverts are worth paying for. Is that OK?</p>' +
+      '<p>We use a Meta cookie to see which of our adverts are worth paying for. Is that OK? <a href="/privacy/#cookies" style="color:#fff">Details</a></p>' +
       '<div><button type="button" class="c-no">No thanks</button>' +
       '<button type="button" class="c-yes">That’s fine</button></div>';
     var css = document.createElement('style');
