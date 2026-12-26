@@ -16,12 +16,10 @@
 //   redirects are checked hop by hop, pages are size and time limited.
 // - Rate limits per visitor IP, per domain and per day.
 //
-// Templates: the scan classifies the business and picks one of three agent
-// templates. Each has its own shared demo agent, switched on by putting the
-// agent's id in app_settings under the key in TEMPLATES below.
-//   trades-quote   - trades who quote for a job at the property
-//   trades-callout - repair and call-out trades (plumbers, electricians...)
-//   appointments   - salons and other appointment businesses
+// foner is for exterior cleaners only. The scan checks what kind of business the website
+// belongs to: other trades get { eligible: false } and are asked to email instead, with no
+// demo and no free month sign-up. Exterior cleaners use the trades-quote agent template,
+// whose demo agent id is in app_settings under the key in TEMPLATES below.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Read at request time so a newly added or changed secret is picked up without a redeploy.
@@ -164,7 +162,7 @@ function htmlToText(html: string) {
     .trim();
   return text.slice(0, MAX_CHARS_PER_PAGE);
 }
-const LINK_WORDS = ["service", "about", "area", "cover", "contact", "faq", "question", "what-we-do", "how", "roof", "render", "clean", "gutter", "patio", "drive", "quote", "team", "work", "treatment", "book", "menu", "emergency", "repair", "install", "plumb", "electric", "heating", "boiler"];
+const LINK_WORDS = ["service", "about", "area", "cover", "contact", "faq", "question", "what-we-do", "how", "roof", "render", "clean", "gutter", "patio", "drive", "quote", "team", "work", "window", "wash", "moss", "pressure", "solar", "conservatory"];
 function pickLinks(html: string, page: URL) {
   const out = new Map<string, number>();
   for (const m of html.matchAll(/href\s*=\s*["']([^"'#]+)["']/gi)) {
@@ -234,13 +232,13 @@ function spokenEmail(email: string) {
 const PROFILE_SCHEMA = {
   type: "OBJECT",
   properties: {
-    business_type: { type: "STRING", enum: ["trades_quote", "trades_callout", "appointments", "other"], description: "trades_callout = trades whose customers often need a repair or someone out quickly: plumbers, electricians, heating and gas engineers, boiler repair, drainage, locksmiths, appliance repair, or any trade advertising emergency or same-day call-outs. trades_quote = other trades who look at a job at the customer's property and quote for it: exterior cleaning, roofing, building, landscaping, gardening, fencing, driveways, painting and decorating, window cleaning, flooring. appointments = businesses where clients book an appointment at the premises: hair, lash, brow, nail and beauty salons, barbers, aesthetics, massage, tattoo. other = anything else. If a trade does both installations and repairs or emergencies, choose trades_callout." },
+    business_type: { type: "STRING", enum: ["exterior_cleaning", "other"], description: "exterior_cleaning = the business cleans the outside of properties: roof cleaning or moss removal, render or wall cleaning, soft washing, pressure washing, driveway, patio or block paving cleaning, gutter clearing, window cleaning, conservatory, cladding, fascia or solar panel cleaning. Choose it if any of these is one of the main services offered, even when the business does other work too. other = everything else, including roofers, builders, landscapers, plumbers, electricians, indoor-only cleaners and salons that do not offer exterior cleaning as a main service." },
     business_name: { type: "STRING", description: "Trading name exactly as written on the site." },
     business_name_spoken: { type: "STRING", description: "How a receptionist would say the name aloud, e.g. '&' as 'and', starting with 'the' if natural." },
     owner_first_name: { type: "STRING", description: "Owner's first name ONLY if clearly stated on the site, otherwise empty." },
     owner_full_name: { type: "STRING", description: "Owner's full name only if clearly stated, otherwise empty." },
     base_town: { type: "STRING", description: "Town the business is based in, if stated." },
-    services: { type: "ARRAY", items: { type: "STRING" }, description: "Services or treatments offered, short lowercase names, max 15. No prices." },
+    services: { type: "ARRAY", items: { type: "STRING" }, description: "Services offered, short lowercase names, max 15. No prices." },
     problem_examples: { type: "ARRAY", items: { type: "STRING" }, description: "Single nouns a caller might describe a problem with, e.g. roof, gutter, patio. Max 8." },
     unsupported_examples: { type: "ARRAY", items: { type: "STRING" }, description: "Up to 3 closely related services this business does NOT appear to offer, which callers might still ask for." },
     areas: { type: "ARRAY", items: { type: "STRING" }, description: "Towns, cities or counties covered, as stated. Max 15." },
@@ -289,6 +287,7 @@ async function scan(body: any, ip: string, origin: string | null) {
   // Same site scanned in the last day? Reuse it instead of paying again.
   const { data: recent } = await db.from("website_scans").select("*")
     .eq("domain", domain).in("status", ["ready", "needs_review"]).gte("created_at", since)
+    .in("profile->>_business_type", BUSINESS_TYPES) // older scans were sorted differently, so scan those again
     .order("created_at", { ascending: false }).limit(1);
   if (recent?.[0]) return json(publicResult(recent[0], !!(await demoAgent(recent[0].template_id))), 200, origin);
 
@@ -354,16 +353,15 @@ async function scan(body: any, ip: string, origin: string | null) {
     const kbFacts = cleanList("kb_facts", raw.kb_facts, 25, 220, removed);
     const summary = cleanText("one_line_summary", raw.one_line_summary, 220, removed);
     const templateId = TEMPLATE_FOR_TYPE[raw.business_type as string] ?? null;
-    const atPremises = templateId === "appointments"; // clients come to them, so no areas or property problems
 
     const missing: string[] = [];
     if (!profile.business_name) missing.push("business name");
     if (!profile.owner_name) missing.push("owner's first name");
     if (!profile.base_town) missing.push("where you're based");
     if (!profile.services.length) missing.push("services");
-    if (!profile.areas.length && !atPremises) missing.push("areas you cover");
+    if (!profile.areas.length) missing.push("areas you cover");
     if (!profile.business_email) missing.push("business email");
-    if (!profile.problem_examples.length && !atPremises) missing.push("problem examples");
+    if (!profile.problem_examples.length) missing.push("problem examples");
     if (!profile.unsupported_examples.length) missing.push("services you don't offer");
     const status = missing.length || !templateId ? "needs_review" : "ready";
 
@@ -388,6 +386,7 @@ function publicResult(r: any, demoOn = false) {
     scan_id: r.id,
     status: r.status,
     template: r.template_id || null,
+    eligible: p._business_type !== OTHER_TRADE,
     display: {
       business_name: p.business_name || "",
       owner_name: p.owner_name || "",
@@ -409,27 +408,17 @@ function publicResult(r: any, demoOn = false) {
 // A separate key that can only start agent calls (the main key is read-only).
 const elevenKey = () => (Deno.env.get("ELEVENLABS_DEMO_KEY") ?? "").trim();
 const DEMO_LIMITS = { perScan: 2, perIpPerDay: 4, allPerDay: 40 };
-// One entry per agent template: the business type the scan gives it, the app_settings key
-// holding its demo agent's id, and the things every business of that kind wants flagged.
+// The agent template exterior cleaners use: the app_settings key holding its demo agent's id,
+// and the things every business wants flagged.
 const TEMPLATES: Record<string, { setting: string; flags: string[] }> = {
   "trades-quote": {
     setting: "demo_agent_trades_quote",
     flags: ["complaints or problems with past work", "anything urgent or unsafe", "commercial properties", "anyone outside the areas covered"],
   },
-  "trades-callout": {
-    setting: "demo_agent_trades_callout",
-    flags: ["urgent problems and emergencies", "anything involving gas, fire, smoke or electric shock", "complaints or problems with past work", "commercial properties", "anyone outside the areas covered"],
-  },
-  "appointments": {
-    setting: "demo_agent_appointments",
-    flags: ["cancellations, changes and anyone running late", "reactions or problems after a treatment", "questions about whether a treatment is suitable", "complaints", "group or wedding bookings"],
-  },
 };
-const TEMPLATE_FOR_TYPE: Record<string, string> = {
-  trades_quote: "trades-quote",
-  trades_callout: "trades-callout",
-  appointments: "appointments",
-};
+const OTHER_TRADE = "other";
+const TEMPLATE_FOR_TYPE: Record<string, string> = { exterior_cleaning: "trades-quote" };
+const BUSINESS_TYPES = [...Object.keys(TEMPLATE_FOR_TYPE), OTHER_TRADE];
 const joinList = (items: string[], last = "and") =>
   items.length <= 1 ? (items[0] ?? "") : items.slice(0, -1).join(", ") + ` ${last} ` + items[items.length - 1];
 
@@ -558,6 +547,9 @@ async function trial(body: any, origin: string | null) {
   if (scanId) {
     const { data } = await db.from("website_scans").select("*").eq("id", scanId).maybeSingle();
     scanRow = data;
+    if (scanRow?.profile?._business_type === OTHER_TRADE) {
+      return json({ error: "foner is for exterior cleaners. Please email foner.uk@gmail.com.", eligible: false }, 200, origin);
+    }
     if (scanRow && scanRow.email === email) {
       if (!scanRow.trial_requested_at) {
         await db.from("website_scans").update({ trial_requested_at: new Date().toISOString() }).eq("id", scanId);
