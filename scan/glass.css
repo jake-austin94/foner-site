@@ -1,0 +1,55 @@
+/* Liquid Glass look for the scanner page. Loads after the page's own styles and only changes how things look.
+   Matches assets/glass.css on the homepage. */
+:root{
+  --muted:#5C6070;--muted-navy:#B4C0D4;
+  --lit:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.5);
+  --lit-d:inset 0 1px 0 rgba(214,228,255,.42),inset 0 -1px 0 rgba(214,228,255,.1);
+  --glass-d:linear-gradient(165deg,rgba(214,228,255,.14),transparent 42%),rgba(60,92,150,.24);
+  --rim-l:rgba(10,23,48,.08);--rim-d:rgba(160,190,245,.17);
+  --drop-d:0 24px 50px -24px rgba(0,0,0,.7);
+}
+/* Soft light in foner's own blue, cyan and violet, so the glass has something to pick up */
+body{background:
+  radial-gradient(760px 520px at 50% 40px,rgba(42,148,254,.42),transparent 70%),
+  radial-gradient(620px 560px at 4% 520px,rgba(26,100,232,.5),transparent 72%),
+  radial-gradient(620px 560px at 96% 620px,rgba(91,60,245,.5),transparent 72%),
+  radial-gradient(680px 420px at 50% 100%,rgba(26,100,232,.3),transparent 72%),var(--navy)}
+
+/* Header: a floating piece instead of a slab */
+header{top:10px;padding:10px 16px 0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+header .wrap{max-width:1012px;min-height:60px;border-radius:999px;
+  background:linear-gradient(165deg,rgba(214,228,255,.2),transparent 46%),rgba(10,20,38,.76);
+  border:1px solid var(--rim-d);box-shadow:var(--lit-d),0 16px 36px -14px rgba(7,15,28,.6);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Dark glass */
+#scan-form,.steps li,.done-box{background:var(--glass-d);border:1px solid var(--rim-d);box-shadow:var(--lit-d),var(--drop-d)}
+#scan-form{padding:22px;border-radius:34px}
+.steps li{border-radius:22px}
+.steps li.on{border-color:rgba(94,148,255,.6)}
+.steps li .dot{border-color:rgba(160,190,245,.4)}
+.done-box{border-radius:32px}
+input,textarea{border-radius:18px;background:rgba(5,12,26,.5);border-color:rgba(160,190,245,.3);box-shadow:inset 0 2px 6px rgba(0,0,0,.3)}
+input::placeholder,textarea::placeholder{color:#A3B0C8}
+
+/* Result card: light glass, kept nearly solid so it reads easily */
+.card{background:linear-gradient(170deg,#fff,rgba(238,243,253,.95) 60%);border-radius:32px;box-shadow:var(--lit),0 40px 80px -30px rgba(0,0,0,.8)}
+.greet,.chips span{background:rgba(26,100,232,.08);border:1px solid var(--rim-l);box-shadow:inset 0 1px 0 #fff}
+.greet,.missing,.tailor-note{border-radius:20px}
+.talk{border-radius:26px;border:1px solid var(--rim-d);box-shadow:var(--lit-d);background:
+  radial-gradient(300px 220px at 100% 0,rgba(91,60,245,.5),transparent 72%),
+  radial-gradient(320px 240px at 0 100%,rgba(26,100,232,.5),transparent 72%),var(--navy)}
+.transcript .ai{background:rgba(60,92,150,.4);border-color:var(--rim-d)}
+
+/* Buttons catch the light along the top edge */
+.btn{border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 26px -10px rgba(60,70,240,.75);transition:transform .18s ease-out,filter .18s}
+.btn:active{transform:scale(.97)}
+.btn-call,.btn-end{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 26px -12px rgba(0,0,0,.7)}
+
+/* People who ask for less see-through get solid surfaces */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  header .wrap{background:#0E1A2D;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #scan-form,.steps li,.done-box{background:#0E1A2D}
+  .card{background:#fff}
+}

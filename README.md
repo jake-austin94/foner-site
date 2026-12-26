@@ -59,3 +59,7 @@ Example:
 - **Limits:** 5 scans per visitor IP per day, 3 per website per day, 200 in total per day. A site scanned in the last 24 hours reuses that scan for free.
 - **Exterior cleaners only:** the scan sorts each business into `exterior_cleaning` or `other`. Exterior cleaners use the `trades-quote` template and its shared demo agent (id in `app_settings`, key `demo_agent_trades_quote`). Any other trade gets `eligible: false`, sees a page asking them to email, and can't start a demo or free month. The template wording is kept privately in the `agent_templates` table (admins only).
 - **Viewing scans:** `website_scans` is admin-only (RLS). `profile` matches the trades-quote template's profile shape; `removed` lists anything the screening dropped; `kb_text` is cleaned material for the knowledge base.
+
+## Look
+
+The Liquid Glass look sits on top of each page's own styles: `assets/glass.css` for the homepage and `scan/glass.css` for the scanner. Remove a page's `glass.css` link to go back to the flat look. The app screenshots in `assets/app/` use a made-up business.
