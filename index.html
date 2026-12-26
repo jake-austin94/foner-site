@@ -140,7 +140,8 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .roi .big{font-size:clamp(56px,9vw,88px);font-weight:600;line-height:1;letter-spacing:-0.03em}
 .story .note{margin-top:-8px;font-size:14px;color:var(--muted-navy)}
 .roi span:last-child{font-size:clamp(19px,2.4vw,24px);line-height:1.25;color:#fff;max-width:16em}
-@media (max-width:620px){.results{grid-template-columns:1fr}}
+.results.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:620px){.results,.results.two{grid-template-columns:1fr}}
 
 /* Demo */
 .demo{width:100%;max-width:680px;margin:0 auto;background:var(--grey);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:22px}
@@ -406,25 +407,30 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
     <div class="story">
       <span class="eb rv">Case study</span>
       <img class="case-logo rv" src="assets/case/roof-and-render-logo-white.png" alt="The Roof &amp; Render Cleaning Company" width="320" height="151" loading="lazy">
-      <h2 class="rv" style="max-width:14em">3 calls answered.<br><span class="gt-d">3 jobs won.</span></h2>
+      <h2 class="rv" style="max-width:14em">4 new customers called.<br><span class="gt-d">3 became jobs.</span></h2>
       <p class="rv">The Roof &amp; Render Cleaning Company cleans roofs, render, gutters and driveways around Newmarket, Cambridge and Bury St Edmunds. The phone tends to ring while they’re up on a roof.</p>
       <span class="label rv">Before foner</span>
       <div class="count rv">
         <span class="big gt-d">47</span>
         <span>calls from new numbers went unanswered between April and October 2026.</span>
       </div>
-      <span class="label rv">First two weeks with foner</span>
+      <span class="label rv">First ten weeks with foner</span>
       <div class="results rg">
-        <div><span class="big">3</span><span>calls answered that would have been missed</span></div>
-        <div><span class="big">3</span><span>jobs won from those calls</span></div>
-        <div><span class="big gt-d">£4,335</span><span>of work won</span></div>
+        <div><span class="big">22</span><span>calls answered</span></div>
+        <div><span class="big">4</span><span>brand new customers asking about a job</span></div>
+        <div><span class="big">3</span><span>of those 4 became jobs</span></div>
+      </div>
+      <p class="rv">foner took each new customer’s details and passed them straight on, so the team could call back and quote.</p>
+      <span class="label rv">Work won from calls foner answered</span>
+      <div class="results two rg">
+        <div><span class="big">£1,950</span><span>from the 3 new customers</span></div>
+        <div><span class="big">£4,275</span><span>from 3 people who already had a quote, then called and went ahead</span></div>
       </div>
       <div class="roi rv">
-        <span class="big gt-d">88×</span>
-        <span>return on the £49 monthly cost of foner, in two weeks.</span>
+        <span class="big gt-d">£6,225</span>
+        <span>of work won in total. Three months of foner costs £147.</span>
       </div>
-      <p class="note rv">Based on one business’s first two weeks. Results will vary.</p>
-      <p class="rv">foner took each caller’s details and asked whether they’d rather send photos or have someone visit to quote. All three enquiries turned into jobs.</p>
+      <p class="note rv">15 October to 26 December 2026. Test and sales calls aren’t counted. 11 of the 22 callers hung up without saying anything. The total includes one job booked for January. Based on one business. Results will vary.</p>
     </div>
   </div>
 </section>
