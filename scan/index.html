@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>foner · See your receptionist in 30 seconds</title>
-<meta name="description" content="Enter your website and see what your foner receptionist will know about your business. Then try it free for a month.">
+<meta name="description" content="For exterior cleaners. Enter your website and see what your foner receptionist will know about your business. Then try it free for a month.">
 <meta name="theme-color" content="#070F1C">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:title" content="foner · See your receptionist in 30 seconds">
-<meta property="og:description" content="Enter your website. We'll show you what your receptionist will know.">
-<meta property="og:image" content="https://foner.uk/assets/og-image.png">
+<meta property="og:description" content="The AI receptionist for exterior cleaners. Enter your website and see what yours will know.">
+<meta property="og:image" content="https://foner.uk/assets/og-exterior-cleaners.png">
 <meta property="og:url" content="https://foner.uk/scan/">
 <!--
-  One job: show a trade owner what their receptionist would know, from their own website.
+  One job: show an exterior cleaner what their receptionist would know, from their own website.
   Primary action: Start my free month (after the scan).
   Reading order: headline -> website field -> result card -> start button.
 -->
@@ -148,7 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <main>
   <!-- 1. Ask -->
   <section class="panel" id="ask">
-    <span class="eb">Free · 30 seconds</span>
+    <span class="eb">For exterior cleaners · Free</span>
     <h1>See your receptionist <span class="gt-d">before you start.</span></h1>
     <p class="sub">Enter your website. We’ll read it and show you what your receptionist will already know about your business.</p>
 
@@ -168,6 +168,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <button class="btn" type="submit">Build my receptionist</button>
       <p class="msg" role="status" aria-live="polite"></p>
       <p class="small">No card. We’ll only use your details to set up your trial.</p>
+      <p class="small">Not an exterior cleaner? <a class="link-dk" href="mailto:foner.uk@gmail.com?subject=foner%20for%20another%20trade">Email us</a> instead.</p>
     </form>
   </section>
 
@@ -228,6 +229,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <!-- 3c. Not an exterior cleaner -->
+  <section class="panel" id="other-trade" hidden>
+    <span class="eb">Thanks for looking</span>
+    <h1>foner is for exterior cleaners.</h1>
+    <p class="sub">We build receptionists for roof, render, driveway, patio, gutter and window cleaning businesses, and your website looks like a different trade.</p>
+    <div class="done-box fade" style="text-align:center">
+      <p style="margin-bottom:16px">If we’ve got that wrong, or you’d like to ask about your trade, send us an email.</p>
+      <a class="btn" href="mailto:foner.uk@gmail.com?subject=foner%20for%20another%20trade">Email foner.uk@gmail.com</a>
+    </div>
+  </section>
+
   <!-- 4. Done -->
   <section class="panel" id="done" hidden tabindex="-1">
     <span class="eb">Application received</span>
@@ -253,7 +265,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <textarea name="never" maxlength="1000" placeholder="For example: never offer weekend visits"></textarea>
         </label>
         <label class="f">Which calls should be marked urgent?
-          <textarea name="urgent" maxlength="1000" placeholder="For example: leaks, existing customers with a problem"></textarea>
+          <textarea name="urgent" maxlength="1000" placeholder="For example: a slipped tile, an overflowing gutter, a customer with a problem"></textarea>
         </label>
         <label class="f">Anything else you want it to do?
           <textarea name="other" maxlength="1500" placeholder="Opening hours, services to push, how you like to quote"></textarea>
@@ -283,7 +295,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var $=function(id){return document.getElementById(id)};
   var state={name:'',email:'',website:'',scan:null};
 
-  function show(id){['ask','working','result','fallback','done'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo({top:0});}
+  function show(id){['ask','working','result','fallback','other-trade','done'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo({top:0});}
   function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function utm(){try{return JSON.parse(lsGet('foner_attr')||'null')}catch(e){return null}}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -322,6 +334,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         finishSteps();btn.disabled=false;
         if(d._http===400&&d.error){show('ask');msg.className='msg err';msg.textContent=d.error;return}
         state.scan=d;
+        if(d.eligible===false){show('other-trade');return}
         if(d.status==='ready'||d.status==='needs_review'){renderResult(d);show('result')}
         else{$('fb-reason').textContent=d.error||'We couldn’t read your website automatically.';show('fallback')}
       })
@@ -381,9 +394,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     $('r-missing').hidden=!miss.length;
     var nice={"owner's first name":'the name callers should ask for',"where you're based":'where you’re based','business name':'your business name','services':'the services you offer','areas you cover':'the areas you cover','business email':'the email customers can send photos to'};
     $('r-missing-list').textContent=miss.length?'Including '+list(miss.map(function(m){return nice[m]||m}))+'.':'';
-    var intro={'trades-callout':'Talk to it like a caller would. Tell it about a problem, say how urgent it is and see what it does.','appointments':'Talk to it like a client would. Ask to book a treatment and see what it does.'}[d.template]||'Talk to it like a caller would. Ask for a quote, give it an address and see what it does.';
-    $('talk-intro').innerHTML=intro+' It uses your microphone and lasts up to 2&frac12; minutes.';
-    $('r-services-row').querySelector('dt').textContent=d.template==='appointments'?'Treatments it can talk about':'Services it can talk about';
     $('talk').hidden=!d.demo_available;
     if(d.demo_available){state.callsLeft=2;talkBtn('Talk to it','call');talkMsg('');$('talk-live').hidden=true;$('talk-transcript').hidden=true;$('talk-transcript').innerHTML='';}
   }
