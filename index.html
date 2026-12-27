@@ -128,6 +128,19 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .story .count .big{font-size:clamp(80px,14vw,140px);font-weight:600;line-height:.95;letter-spacing:-0.03em}
 .story .count span:last-child{font-size:clamp(19px,2.4vw,24px);line-height:1.25;color:#fff;max-width:14em}
 .story .sig{color:#fff;font-weight:600}
+.case-shot{margin:10px 0}
+.case-shot .pic{position:relative;overflow:hidden;border-radius:24px;background:var(--navy-card);aspect-ratio:4/3}
+.case-shot img,.case-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.case-shot video{opacity:0;transition:opacity .8s ease-out}
+.case-shot video.on{opacity:1}
+.case-shot .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+.case-shot figcaption{margin-top:12px;font-size:14px;color:var(--muted-navy)}
+.shot-pause{display:grid;place-items:center;position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,20,38,.62);color:#fff;cursor:pointer;padding:0}
+.shot-pause[hidden]{display:none}
+.shot-pause svg{width:16px;height:16px;fill:currentColor}
+.shot-pause .pl,.shot-pause.off .pa{display:none}
+.shot-pause.off .pl{display:block}
+.shot-pause:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
 .case-logo{width:min(320px,72vw);height:auto;margin:4px 0 8px}
 .story .label{margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-navy)}
 .story .count{padding:20px 0 28px}
@@ -410,6 +423,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <img class="case-logo rv" src="assets/case/roof-and-render-logo-white.png" alt="The Roof &amp; Render Cleaning Company" width="320" height="151" loading="lazy">
       <h2 class="rv" style="max-width:14em">7 customers handled.<br><span class="gt-d">6 converted.</span></h2>
       <p class="rv">The Roof &amp; Render Cleaning Company cleans roofs, render, gutters and driveways around Newmarket, Cambridge and Bury St Edmunds. The phone tends to ring while they’re up on a roof.</p>
+      <figure class="case-shot rv">
+        <div class="pic">
+          <img src="assets/case/case-roof.webp" alt="A roof half recoated: the finished tiles are deep red, the rest are still pale and bare" width="720" height="540" loading="lazy">
+          <button class="shot-pause" type="button" hidden aria-label="Pause video"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+        </div>
+        <figcaption>The Roof &amp; Render Cleaning Company recoating a roof.</figcaption>
+      </figure>
       <span class="label rv">Before foner</span>
       <div class="count rv">
         <span class="big gt-d">47</span>
@@ -914,6 +934,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
   }
   function idle(){window.requestIdleCallback?requestIdleCallback(start,{timeout:3000}):setTimeout(start,600)}
   if(document.readyState==='complete')idle();else addEventListener('load',idle);
+})()</script>
+<script>
+/* Roof & Render case study: the photo shows first. The silent loop is only fetched when the visitor scrolls near it, and only plays while it is on screen. */
+(function(){
+  var c=navigator.connection||{},box=document.querySelector('.case-shot .pic'),b=document.querySelector('.shot-pause');
+  if(!box||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
+  var v,stopped=false;
+  function sync(){b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play video':'Pause video')}
+  function play(){v.play().catch(function(){})} // autoplay refused: the photo stays
+  function make(){
+    v=document.createElement('video');
+    v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+    v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.src='assets/case/case-roof.mp4';
+    v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false});
+    b.onclick=function(){stopped=!stopped;sync();if(stopped)v.pause();else play()};
+    box.insertBefore(v,b);
+  }
+  new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();make();
+    new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(!on)v.pause();else if(!stopped)play()},{threshold:.35}).observe(box);
+  }},{rootMargin:'300px 0px'}).observe(box);
 })()</script>
 </body>
 </html>
