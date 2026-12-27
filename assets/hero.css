@@ -10,6 +10,11 @@
 .hero-pause.off .pl{display:block}
 .hero-pause:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
 
+/* Spam calls line under the main intro */
+.hero p.sub{text-wrap:balance}
+.hero p.spam{font-size:17px;line-height:1.4}
+.hero p.spam strong{color:#fff;font-weight:600}
+
 /* Phone: roof across the top, fading into the navy under the headline */
 @media (max-width:620px){
   .hero.dark{position:relative;overflow:hidden;padding-top:344px;background:
@@ -22,6 +27,7 @@
   .hero-media::after{content:"";position:absolute;inset:0 0 -1px;background:
     linear-gradient(180deg,rgba(7,15,28,.42) 0,rgba(7,15,28,0) 30%),
     linear-gradient(180deg,rgba(7,15,28,0) 46%,rgba(7,15,28,.62) 66%,rgba(7,15,28,.95) 80%,#070F1C 92%)}
+  .hero p.sub{font-size:16px;line-height:1.4}
   .hero .eb{font-size:12px;letter-spacing:.09em;text-shadow:0 1px 10px #070F1C}
   .hero-pause{right:12px;top:290px}
   html[data-offer=""] .hero-pause{top:236px}
@@ -55,7 +61,7 @@
   html[data-offer=""] .hero.dark{padding-top:0}
   html[data-offer=""] .hero .wrap.center{padding-top:112px}
   .hero h1{font-size:clamp(56px,6vw,84px)}
-  .hero p.sub{font-size:21px}
+  .hero p.sub:not(.spam){font-size:21px}
   .hero .eb{font-size:12px;letter-spacing:.14em}
   .hero .form-wrap{align-items:flex-start!important}
   .hero .signup{max-width:none}
