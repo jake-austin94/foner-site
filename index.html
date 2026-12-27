@@ -130,9 +130,9 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .story .sig{color:#fff;font-weight:600}
 .case-shot{margin:10px 0}
 .case-shot .pic{position:relative;overflow:hidden;border-radius:24px;background:var(--navy-card);aspect-ratio:4/3}
-.case-shot img,.case-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.case-shot video{opacity:0;transition:opacity .8s ease-out}
-.case-shot video.on{opacity:1}
+.case-shot img,[data-loop] video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-loop] video{opacity:0;transition:opacity .8s ease-out}
+[data-loop] video.on{opacity:1}
 .case-shot .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
 .case-shot figcaption{margin-top:12px;font-size:14px;color:var(--muted-navy)}
 .shot-pause{display:grid;place-items:center;position:absolute;z-index:2;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,20,38,.62);color:#fff;cursor:pointer;padding:0}
@@ -182,6 +182,7 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .ba img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .ba b{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:980px;background:rgba(10,20,38,.72);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
 .ba.one img{aspect-ratio:16/9;object-position:50% 90%}
+.ba.one [data-loop] img{aspect-ratio:3/2}
 .ba figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .demo-meta{flex:1;min-width:0}
 .play{flex:0 0 52px;height:52px;border:0;border-radius:50%;background:var(--btn);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(26,100,232,.7)}
@@ -431,7 +432,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <h2 class="rv" style="max-width:14em">7 customers handled.<br><span class="gt-d">6 converted.</span></h2>
       <p class="rv">The Roof &amp; Render Cleaning Company cleans roofs, render, gutters and driveways around Newmarket, Cambridge and Bury St Edmunds. The phone tends to ring while they’re up on a roof.</p>
       <figure class="case-shot rv">
-        <div class="pic">
+        <div class="pic" data-loop="assets/case/case-roof.mp4">
           <img src="assets/case/case-roof.webp" alt="A roof half recoated: the finished tiles are deep red, the rest are still pale and bare" width="720" height="540" loading="lazy">
           <button class="shot-pause" type="button" hidden aria-label="Pause video"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
         </div>
@@ -579,6 +580,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       </div>
       <div class="track"><input class="seek" type="range" min="0" max="62" step="0.1" value="0" aria-label="Call position"><span class="time">0:00 / 1:02</span></div>
       <audio preload="none" src="assets/audio/window-cleaning-call.mp3"></audio>
+      <figure class="ba one">
+        <span data-loop="assets/case/solar-clean.mp4">
+          <img src="assets/case/solar-clean.webp" alt="Solar panels being cleaned with a brush on a long pole: the bottom panel is clean, the ones above are covered in lichen" width="960" height="640" loading="lazy">
+          <button class="shot-pause" type="button" hidden aria-label="Pause video"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
+        </span>
+        <figcaption>Solar panel cleaning, another call foner can take.</figcaption>
+      </figure>
       <div class="chat">
         <div class="row r" data-t="0.0"><div class="bubble">Hi, you’ve reached Larkfield Exterior Cleaning. This is Sophie, the AI assistant. How can I help?</div></div>
         <div class="row c" data-t="6.71"><div class="bubble">Hi! I’m after a window cleaner. We’ve just moved in, and the windows are filthy.</div></div>
@@ -954,24 +962,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
   if(document.readyState==='complete')idle();else addEventListener('load',idle);
 })()</script>
 <script>
-/* Roof & Render case study: the photo shows first. The silent loop is only fetched when the visitor scrolls near it, and only plays while it is on screen. */
+/* Job clips: every [data-loop] box shows its photo first. The silent loop is only fetched when the visitor scrolls near it, and only plays while it is on screen. */
 (function(){
-  var c=navigator.connection||{},box=document.querySelector('.case-shot .pic'),b=document.querySelector('.shot-pause');
-  if(!box||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
-  var v,stopped=false;
-  function sync(){b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play video':'Pause video')}
-  function play(){v.play().catch(function(){})} // autoplay refused: the photo stays
-  function make(){
-    v=document.createElement('video');
-    v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
-    v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.src='assets/case/case-roof.mp4';
-    v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false});
-    b.onclick=function(){stopped=!stopped;sync();if(stopped)v.pause();else play()};
-    box.insertBefore(v,b);
-  }
-  new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();make();
-    new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(!on)v.pause();else if(!stopped)play()},{threshold:.35}).observe(box);
-  }},{rootMargin:'300px 0px'}).observe(box);
+  var c=navigator.connection||{};
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
+  document.querySelectorAll('[data-loop]').forEach(function(box){
+    var b=box.querySelector('.shot-pause'),v,stopped=false;
+    function sync(){b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play video':'Pause video')}
+    function play(){v.play().catch(function(){})} // autoplay refused: the photo stays
+    function make(){
+      v=document.createElement('video');
+      v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+      v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.src=box.dataset.loop;
+      v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false});
+      b.onclick=function(){stopped=!stopped;sync();if(stopped)v.pause();else play()};
+      box.insertBefore(v,b);
+    }
+    new IntersectionObserver(function(es,o){if(es.some(function(e){return e.isIntersecting})){o.disconnect();make();
+      new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(!on)v.pause();else if(!stopped)play()},{threshold:.35}).observe(box);
+    }},{rootMargin:'300px 0px'}).observe(box);
+  });
 })()</script>
 </body>
 </html>
