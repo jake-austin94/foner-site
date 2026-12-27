@@ -77,7 +77,6 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 /* Hero */
 .hero{padding:80px 22px 96px}
 .hero .wrap{gap:18px}
-.hero-mark{height:112px;width:auto;filter:drop-shadow(0 18px 48px rgba(42,148,254,.35))}
 .hero h1{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(44px,8.4vw,88px);line-height:1.05;letter-spacing:-0.015em;max-width:11em}
 .hero p.sub{margin:0;font-size:clamp(19px,2.6vw,26px);line-height:1.3;color:var(--soft-navy);max-width:24em}
 
@@ -282,6 +281,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 }
 </style>
 <link rel="stylesheet" href="assets/glass.css">
+<link rel="stylesheet" href="assets/hero.css">
 <script>
 /* Offer calendar (UK dates, inclusive). Edit here to change when offers start and stop.
    Outside these windows, or if this script fails, no offer is shown and the normal price stands. */
@@ -301,7 +301,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 <header>
   <a class="bf-bar offer-any" href="#pricing"><b><span class="o-bf">Black Friday</span><span class="o-ny">New Year offer</span></b>foner now <s><span class="sr">was </span>£75</s> £49/month · annual <s><span class="sr">was </span>£750</s> £490<span class="go"><span class="o-bf">Ends Cyber Monday</span><span class="o-ny">Ends 2 January</span></span></a>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="foner home"><img src="assets/foner-logo-horizontal.png" alt="foner" width="101" height="26"></a>
+    <a class="logo" href="#top" aria-label="foner home"><img src="assets/foner-logo-horizontal-small.webp" alt="foner" width="101" height="26"></a>
     <nav aria-label="Page">
       <a href="#deal">The free month</a>
       <a href="#hear">Hear it</a>
@@ -316,8 +316,9 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 <main id="top">
 
 <section class="hero dark">
+  <div class="hero-media"><img src="assets/hero-roof.webp" alt="" width="680" height="720" fetchpriority="high"></div>
+  <button class="hero-pause" type="button" hidden aria-label="Pause video"><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
   <div class="wrap center">
-    <img class="hero-mark rv-z" src="assets/foner-mark.png" alt="" width="130" height="112">
     <span class="eb rv">The AI receptionist for exterior cleaners</span>
     <h1 class="rv">Every call. <span class="gt-d">Answered.</span></h1>
     <p class="sub rv">You’re up a ladder or running the pressure washer. foner picks up the calls you can’t, takes the details and sends them straight to you.</p>
@@ -710,7 +711,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
 
 <section class="final dark" id="join">
   <div class="wrap center">
-    <img class="rv-z" src="assets/foner-mark.png" alt="" width="84" height="72" style="height:72px;width:auto;filter:drop-shadow(0 14px 36px rgba(42,148,254,.3))">
+    <img class="rv-z" loading="lazy" src="assets/foner-mark.png" alt="" width="84" height="72" style="height:72px;width:auto;filter:drop-shadow(0 14px 36px rgba(42,148,254,.3))">
     <h2 class="rv">A month on us. <span class="gt-d">See what it catches.</span></h2>
     <p class="lede rv">For exterior cleaning businesses. Leave your details and we’ll be in touch to set it up.</p>
     <div class="form-wrap rv" style="width:100%;display:flex;flex-direction:column;align-items:center">
@@ -893,5 +894,26 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
   }catch(err){document.documentElement.classList.remove('fx')}
 })();
 </script>
+<script>
+/* The photo is the hero. Once the whole page has loaded and the browser is idle, fetch the silent loop and fade it in over the photo.
+   People on data saver, a very slow connection or reduced motion keep the photo. */
+(function(){
+  var c=navigator.connection||{};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))return;
+  var box=document.querySelector('.hero-media'),b=document.querySelector('.hero-pause');
+  function start(){
+    var v=document.createElement('video');
+    v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+    v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.src='assets/hero-roof.mp4';
+    function sync(){b.classList.toggle('off',v.paused);b.setAttribute('aria-label',v.paused?'Play video':'Pause video')}
+    v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false;sync()});
+    v.addEventListener('pause',sync);
+    b.onclick=function(){if(v.paused)v.play().catch(sync);else v.pause()};
+    box.appendChild(v);
+    v.play().catch(function(){v.remove()}); // autoplay refused (such as iPhone Low Power Mode): keep the photo
+  }
+  function idle(){window.requestIdleCallback?requestIdleCallback(start,{timeout:3000}):setTimeout(start,600)}
+  if(document.readyState==='complete')idle();else addEventListener('load',idle);
+})()</script>
 </body>
 </html>

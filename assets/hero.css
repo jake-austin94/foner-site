@@ -1,0 +1,68 @@
+/* Homepage hero: a roof being cleaned. The photo (hero-roof.webp) loads with the page; the silent loop (hero-roof.mp4) fades in over it once the page has loaded.
+   Load this after glass.css. The header has no height and floats over the hero, so the picture starts behind it. */
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media video{opacity:0;transition:opacity .8s ease-out}
+.hero-media video.on{opacity:1}
+.hero-pause{display:grid;place-items:center;position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--rim-d);background:rgba(10,20,38,.62);color:#fff;cursor:pointer;padding:0}
+.hero-pause[hidden]{display:none}
+.hero-pause svg{width:16px;height:16px;fill:currentColor}
+.hero-pause .pl,.hero-pause.off .pa{display:none}
+.hero-pause.off .pl{display:block}
+.hero-pause:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
+
+/* Phone: roof across the top, fading into the navy under the headline */
+@media (max-width:620px){
+  .hero.dark{position:relative;overflow:hidden;padding-top:344px;background:
+    radial-gradient(520px 460px at 0% 78%,rgba(26,100,232,.5),transparent 72%),
+    radial-gradient(520px 460px at 100% 74%,rgba(91,60,245,.5),transparent 72%),var(--navy)}
+  html[data-offer=""] .hero.dark{padding-top:290px}
+  .hero .wrap{position:relative;gap:12px}
+  .hero-media{position:absolute;left:0;right:0;top:calc(54px + max(0px,(390px - 100vw)*.32));aspect-ratio:680/720;background:var(--navy)}
+  html[data-offer=""] .hero-media{top:max(0px,(390px - 100vw)*.32)}
+  .hero-media::after{content:"";position:absolute;inset:0 0 -1px;background:
+    linear-gradient(180deg,rgba(7,15,28,.42) 0,rgba(7,15,28,0) 30%),
+    linear-gradient(180deg,rgba(7,15,28,0) 46%,rgba(7,15,28,.62) 66%,rgba(7,15,28,.95) 80%,#070F1C 92%)}
+  .hero .eb{font-size:12px;letter-spacing:.09em;text-shadow:0 1px 10px #070F1C}
+  .hero-pause{right:12px;top:290px}
+  html[data-offer=""] .hero-pause{top:236px}
+}
+
+/* Wider screens */
+@media (min-width:621px){
+  .hero.dark{position:relative;overflow:hidden}
+  .hero .wrap{position:relative}
+  .hero-media{position:absolute;background:var(--navy)}
+  .hero-media::after{content:"";position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(7,15,28,.42) 0,rgba(7,15,28,0) 26%)}
+}
+/* iPad upright: same idea as the phone, roof across the top */
+@media (min-width:621px) and (max-width:979px){
+  .hero.dark{padding-top:calc(60vw + 20px);background:
+    radial-gradient(760px 620px at 0% 80%,rgba(26,100,232,.5),transparent 72%),
+    radial-gradient(760px 620px at 100% 76%,rgba(91,60,245,.5),transparent 72%),var(--navy)}
+  html[data-offer=""] .hero.dark{padding-top:60vw}
+  .hero .wrap{gap:14px}
+  .hero-media{left:0;right:0;top:0;aspect-ratio:1/.86}
+  .hero-media img,.hero-media video{object-position:50% 0}
+  .hero-media{-webkit-mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.4) 66%,rgba(0,0,0,.08) 82%,transparent 96%);mask-image:linear-gradient(180deg,#000 48%,rgba(0,0,0,.4) 66%,rgba(0,0,0,.08) 82%,transparent 96%)}
+  .hero-pause{right:22px;top:calc(60vw - 60px)}
+}
+/* iPad on its side and computers: words on the left, roof on the right */
+@media (min-width:980px){
+  .hero.dark{padding:0 max(40px,calc((100vw - 1240px)/2));min-height:min(860px,100vh);display:flex;align-items:center;background:
+    radial-gradient(760px 620px at 0% 90%,rgba(26,100,232,.5),transparent 72%),
+    radial-gradient(620px 420px at 34% 0%,rgba(91,60,245,.34),transparent 72%),var(--navy)}
+  .hero .wrap.center{margin:0;width:min(520px,46vw);max-width:none;align-items:flex-start;text-align:left;gap:16px;padding:150px 0 56px}
+  html[data-offer=""] .hero.dark{padding-top:0}
+  html[data-offer=""] .hero .wrap.center{padding-top:112px}
+  .hero h1{font-size:clamp(56px,6vw,84px)}
+  .hero p.sub{font-size:21px}
+  .hero .eb{font-size:12px;letter-spacing:.14em}
+  .hero .form-wrap{align-items:flex-start!important}
+  .hero .signup{max-width:none}
+  .hero .ticks{justify-content:flex-start}
+  .hero-media{top:0;bottom:0;right:0;width:58vw}
+  .hero-media img,.hero-media video{object-position:42% 0}
+  .hero-media{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.14) 10%,rgba(0,0,0,.7) 26%,#000 40%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.14) 10%,rgba(0,0,0,.7) 26%,#000 40%)}
+  .hero-media::after{background:linear-gradient(180deg,rgba(7,15,28,.42) 0,rgba(7,15,28,0) 24%),linear-gradient(180deg,rgba(7,15,28,0) 60%,rgba(7,15,28,.6) 84%,#070F1C 100%)}
+  .hero-pause{right:28px;bottom:28px}
+}

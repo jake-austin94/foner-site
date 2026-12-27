@@ -36,6 +36,7 @@ Example:
 | File | What it is |
 |---|---|
 | `assets/foner-logo-horizontal.png` | Icon + white "foner", full size (1344 px), dark backgrounds |
+| `assets/foner-logo-horizontal-small.webp` | Same logo at menu size (404 px), used in the homepage menu |
 | `assets/foner-mark.png` | Icon only, full size (402 px) |
 | `assets/foner-wordmark.png` | White "foner" text only (902 px), dark backgrounds |
 | `assets/favicon.png`, `assets/apple-touch-icon.png` | Site icons |
