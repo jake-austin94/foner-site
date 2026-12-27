@@ -176,6 +176,12 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .dtab[aria-selected=true]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .dtab:focus-visible,.play:focus-visible,.seek:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .demo[hidden]{display:none}
+.ba{margin:0}
+.ba div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba span{position:relative;display:block;border-radius:18px;overflow:hidden}
+.ba img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.ba b{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:980px;background:rgba(10,20,38,.72);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
+.ba figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .demo-meta{flex:1;min-width:0}
 .play{flex:0 0 52px;height:52px;border:0;border-radius:50%;background:var(--btn);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(26,100,232,.7)}
 .play svg{width:22px;height:22px;fill:#fff}
@@ -526,6 +532,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       </div>
       <div class="track"><input class="seek" type="range" min="0" max="62" step="0.1" value="0" aria-label="Call position"><span class="time">0:00 / 1:02</span></div>
       <audio preload="none" src="assets/audio/render-cleaning-call.mp3"></audio>
+      <figure class="ba">
+        <div>
+          <span><img src="assets/case/render-before.webp" alt="Cream render on a house, stained grey and green with algae" width="640" height="800" loading="lazy"><b>Before</b></span>
+          <span><img src="assets/case/render-after.webp" alt="The same house with the render clean and evenly cream" width="640" height="800" loading="lazy"><b>After</b></span>
+        </div>
+        <figcaption>The kind of job behind a call like this.</figcaption>
+      </figure>
       <div class="chat">
         <div class="row r" data-t="0.0"><div class="bubble">Hi, you’ve reached Larkfield Exterior Cleaning. This is Sophie, the AI assistant. How can I help?</div></div>
         <div class="row c" data-t="6.71"><div class="bubble">Hiya. The render on the front of our house has gone all green. Is that something you clean?</div></div>
