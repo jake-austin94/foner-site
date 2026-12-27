@@ -1,0 +1,9 @@
+/* Dark mode for the scanner page. index.html loads this last, and only applies it when the visitor's device is set to dark.
+   The page is navy in both modes; this turns the light result card dark to match. */
+:root{color-scheme:dark}
+.card{--text:#F5F7FB;--muted:#B4C0D4;--accent:#7FB0FF;
+  background:linear-gradient(170deg,#1B2D4F,#12203A 60%);border:1px solid var(--rim-d);box-shadow:var(--lit-d),0 40px 80px -30px rgba(0,0,0,.8)}
+.greet,.chips span{background:rgba(94,148,255,.16);border-color:var(--rim-d);box-shadow:var(--lit-d)}
+.tailor-note{background:rgba(94,148,255,.2);color:#D9E6FF}
+.missing{background:rgba(255,184,77,.15);color:#FFD699}
+.card .msg.err{color:#FF9F8A}

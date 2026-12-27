@@ -1,0 +1,41 @@
+/* Dark mode for the homepage. index.html loads this last, and only applies it when the visitor's device is set to dark.
+   The navy sections, header and hero are the same in both modes; this turns the light sections dark to match, in the same colours as the foner app. */
+:root{color-scheme:dark;
+  --text:#F5F7FB;--muted:#B4C0D4;--accent:#7FB0FF;--line:rgba(160,190,245,.2);--grey:#0F1C31;
+  --glass-l:linear-gradient(165deg,rgba(214,228,255,.14),transparent 42%),rgba(60,92,150,.24);
+  --lit:var(--lit-d);--rim-l:var(--rim-d);--drop-l:var(--drop-d);
+}
+body{background:var(--navy)}
+.eb{color:var(--cyan)}
+.gt-l{background:linear-gradient(90deg,#1FE2FE 0%,#2A94FE 45%,#7A5CFF 100%);-webkit-background-clip:text;background-clip:text}
+
+/* Two lighter navies, so each section still reads as its own block next to the darkest ones */
+section:not(.dark){background:
+  radial-gradient(620px 480px at 96% 12%,rgba(91,60,245,.26),transparent 72%),
+  radial-gradient(700px 540px at 0% 78%,rgba(26,100,232,.28),transparent 72%),#0B1729}
+section.grey{background:
+  radial-gradient(660px 500px at 2% 14%,rgba(31,170,254,.18),transparent 72%),
+  radial-gradient(700px 540px at 100% 84%,rgba(91,60,245,.26),transparent 72%),#0F1D34}
+
+/* Example call */
+.demo-icon{background:rgba(94,148,255,.22)}
+.dtab[aria-selected=true]{background:rgba(94,148,255,.26);box-shadow:var(--lit-d)}
+.r .bubble,.summary,.chip{background:rgba(94,132,200,.24);box-shadow:var(--lit-d)}
+.seek{accent-color:#5E94FF}
+.ba span::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
+
+/* How it works, prices and guarantee */
+.code{background:rgba(94,148,255,.2)}
+.plan.best{background:linear-gradient(165deg,#1B2D4F,#12203A) padding-box,linear-gradient(135deg,#3D86FF,#8A70FF) border-box;
+  box-shadow:inset 0 1px 0 rgba(214,228,255,.3),0 30px 60px -28px rgba(60,70,240,.7)}
+.plan .bf{background:rgba(94,148,255,.2);color:#A9CAFF}
+#fg stop:first-child{stop-color:#1FE2FE}#fg stop:last-child{stop-color:#8A70FF}
+
+footer{background:#0B1729}
+footer a{color:#D6DEEA}
+
+/* People who ask for less see-through get solid surfaces */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .card,.stat,.plan:not(.best),.extra,.promise,.demo,.faq details,.step,.demo-tabs{background:#14233D}
+  .r .bubble,.summary,.chip{background:#22355A}
+}
