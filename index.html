@@ -182,7 +182,7 @@ html[data-offer="bf"] .o-bf,html[data-offer="ny"] .o-ny{display:inline}
 .ba img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .ba b{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:980px;background:rgba(10,20,38,.72);color:#fff;font-size:13px;font-weight:600;line-height:1.4}
 .ba.one img{aspect-ratio:16/9;object-position:50% 90%}
-.ba.one [data-loop] img{aspect-ratio:3/2}
+.ba.one img.tall{aspect-ratio:3/2}
 .ba figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .demo-meta{flex:1;min-width:0}
 .play{flex:0 0 52px;height:52px;border:0;border-radius:50%;background:var(--btn);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(26,100,232,.7)}
@@ -466,6 +466,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <img class="case-logo rv" src="assets/case/sj-roof-cleaning-logo.png" alt="SJ Roof Cleaning" width="320" height="158" loading="lazy">
       <h2 class="rv" style="max-width:14em">3 jobs quoted.<br><span class="gt-d">2 won.</span></h2>
       <p class="rv">SJ Roof Cleaning cleans roofs, render, gutters, patios and driveways across Hertfordshire, Essex and Cambridgeshire. Here’s what a good 30 days with foner can turn into.</p>
+      <figure class="case-shot rv">
+        <div class="pic"><img src="assets/case/sj-roof-clean.webp" alt="A roof half cleaned: dark, stained tiles on the left and bright red tiles on the right, with the cleaning head between them" width="1120" height="840" loading="lazy"></div>
+        <figcaption>SJ Roof Cleaning partway through a roof clean.</figcaption>
+      </figure>
       <span class="label rv">One good 30 days with foner</span>
       <div class="results rg">
         <div><span class="big">3</span><span>jobs quoted from calls foner answered</span></div>
@@ -581,11 +585,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 24px}
       <div class="track"><input class="seek" type="range" min="0" max="62" step="0.1" value="0" aria-label="Call position"><span class="time">0:00 / 1:02</span></div>
       <audio preload="none" src="assets/audio/window-cleaning-call.mp3"></audio>
       <figure class="ba one">
-        <span data-loop="assets/case/solar-clean.mp4">
-          <img src="assets/case/solar-clean.webp" alt="Solar panels being cleaned with a brush on a long pole: the bottom panel is clean, the ones above are covered in lichen" width="960" height="640" loading="lazy">
-          <button class="shot-pause" type="button" hidden aria-label="Pause video"><svg class="pa" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.500 2H13v12H9.500z"/></svg><svg class="pl" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
-        </span>
-        <figcaption>Solar panel cleaning, another call foner can take.</figcaption>
+        <span><img class="tall" src="assets/case/window-clean.webp" alt="A brush on a long red pole washing a window, with water running down the glass" width="960" height="640" loading="lazy"></span>
+        <figcaption>The kind of job behind a call like this.</figcaption>
       </figure>
       <div class="chat">
         <div class="row r" data-t="0.0"><div class="bubble">Hi, you’ve reached Larkfield Exterior Cleaning. This is Sophie, the AI assistant. How can I help?</div></div>
